@@ -1,0 +1,16 @@
+import os
+
+files = {
+    "backend/app/providers/llm/gemini/__init__.py": """from typing import List\nfrom ....contracts.providers import LLMProvider\nfrom ....domain.models import Transcript, Clip\n\nclass GeminiProvider(LLMProvider):\n    def analyze_transcript(self, transcript: Transcript) -> List[Clip]:\n        return []\n""",
+    "backend/app/providers/downloader/youtube/__init__.py": """from ....contracts.providers import DownloaderProvider\nfrom ....domain.models import Video\nfrom ....domain.value_objects import FilePath, Duration, Resolution\n\nclass YouTubeProvider(DownloaderProvider):\n    def download_video(self, url: str, output_path: FilePath) -> Video:\n        return Video(\n            id="yt-123",\n            title="Sample YouTube Video",\n            url=url,\n            file=output_path,\n            duration=Duration(total_ms=1000),\n            resolution=Resolution(width=1920, height=1080)\n        )\n""",
+    "backend/app/providers/transcriber/whisper/__init__.py": """from ....contracts.providers import TranscriberProvider\nfrom ....domain.models import Audio, Transcript\nfrom ....domain.value_objects import FilePath\n\nclass WhisperProvider(TranscriberProvider):\n    def transcribe(self, audio: Audio, output_path: FilePath) -> Transcript:\n        return Transcript(text="Sample transcript", segments=[])\n""",
+    "backend/app/services/__init__.py": """from ..pipeline.engine import PipelineEngine\nfrom ..pipeline.executor import PipelineExecutor\nfrom ..pipeline.context import PipelineResult\nfrom ..core.asset_manager import AssetManager\n\nclass VideoProcessingService:\n    def __init__(self, asset_manager: AssetManager):\n        self.asset_manager = asset_manager\n        self.executor = PipelineExecutor(asset_manager=asset_manager)\n        self.engine = PipelineEngine(executor=self.executor)\n\n    def process_video(self, job_id: str, url: str) -> PipelineResult:\n        steps = []\n        return self.engine.run(job_id=job_id, steps=steps)\n""",
+    "backend/app/api/__init__.py": """from fastapi import APIRouter\nfrom pydantic import BaseModel\nfrom ..services import VideoProcessingService\nfrom ..core.asset_manager import AssetManager\n\nrouter = APIRouter()\nasset_manager = AssetManager(base_path="storage")\nvideo_service = VideoProcessingService(asset_manager=asset_manager)\n\nclass ProcessVideoRequest(BaseModel):\n    url: str\n\n@router.post("/process/{job_id}")\nasync def process_video(job_id: str, request: ProcessVideoRequest):\n    result = video_service.process_video(job_id=job_id, url=request.url)\n    return {"job_id": result.job_id, "success": result.success, "error": result.error}\n""",
+    "backend/app/main.py": """from fastapi import FastAPI\nfrom .api import router\nfrom .core.logging import get_logger\n\nlogger = get_logger("silphcut.main")\n\napp = FastAPI(title="SilphCut API", description="Local AI Video to Shorts Pipeline")\n\napp.include_router(router, prefix="/api/v1")\n\n@app.on_event("startup")\nasync def startup_event():\n    logger.info("SilphCut API starting up...")\n\n@app.get("/health")\ndef health_check():\n    return {"status": "healthy"}\n"""
+}
+
+base = r"d:\SilphCut"
+for filepath, content in files.items():
+    full_path = os.path.join(base, filepath)
+    with open(full_path, "w", encoding="utf-8") as f:
+        f.write(content)

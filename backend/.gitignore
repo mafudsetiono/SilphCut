@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual Environment
+.venv/
+venv/
+
+# Environment
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Storage (generated runtime files)
+storage/downloads/*
+storage/audio/*
+storage/transcripts/*
+storage/analysis/*
+storage/clips/*
+storage/subtitles/*
+storage/exports/*
+storage/cache/*
+storage/temp/*
+storage/logs/*
+storage/thumbnails/*
+
+# Keep folder structure
+!storage/**/.gitkeep
+
+# Node
+node_modules/
+
+# Frontend build
+frontend/dist/
