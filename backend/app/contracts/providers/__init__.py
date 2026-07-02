@@ -1,7 +1,8 @@
 from abc import ABC, abstractmethod
 from typing import List
-from ...domain.models import Video, Audio, Transcript, Analysis, Clip, Subtitle
+from ...domain.models import Video, Audio, Analysis, Clip, Subtitle, MediaBundle, TranscriptBundle
 from ...domain.value_objects import FilePath
+from ...domain.assets import Asset
 from ...pipeline.context import PipelineContext
 
 class BaseProviderContract(ABC):
@@ -23,7 +24,12 @@ class BaseProviderContract(ABC):
 
 class DownloaderContract(BaseProviderContract):
     @abstractmethod
-    def download_video(self, url: str, output_path: FilePath, context: PipelineContext) -> Video:
+    def download_video(self, url: str, asset: 'Asset', context: 'PipelineContext') -> Video:
+        pass
+
+class MediaProcessorContract(BaseProviderContract):
+    @abstractmethod
+    def process_media(self, video: Video, context: 'PipelineContext') -> MediaBundle:
         pass
 
 class AudioExtractorContract(BaseProviderContract):
@@ -31,14 +37,14 @@ class AudioExtractorContract(BaseProviderContract):
     def extract_audio(self, video: Video, output_path: FilePath, context: PipelineContext) -> Audio:
         pass
 
-class TranscriberContract(BaseProviderContract):
+class SpeechProviderContract(BaseProviderContract):
     @abstractmethod
-    def transcribe(self, audio: Audio, context: PipelineContext) -> Transcript:
+    def transcribe(self, media: MediaBundle, context: 'PipelineContext') -> TranscriptBundle:
         pass
 
 class LLMAnalyzerContract(BaseProviderContract):
     @abstractmethod
-    def analyze(self, transcript: Transcript, context: PipelineContext) -> Analysis:
+    def analyze(self, transcript: 'TranscriptBundle', context: 'PipelineContext') -> Analysis:
         pass
 
 class ClipSelectorContract(BaseProviderContract):

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Pytest
+.pytest_cache/
+
+# Runtime Storage
+backend/storage/*
+!backend/storage/**/.gitkeep
+backend/storage/.gitkeep
+
+# IDEs
+.vscode/
+.idea/
+
+# Mac
+.DS_Store

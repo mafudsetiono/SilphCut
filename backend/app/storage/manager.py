@@ -7,7 +7,9 @@ from .hasher import AssetHasher
 from .cleaner import AssetCleaner
 from .lifecycle import AssetLifecycleManager
 from .operations import AssetMover, AssetCopier
-from ..domain.assets import Asset, VideoAsset, AudioAsset, TranscriptAsset, SubtitleAsset
+from ..domain.assets import Asset, VideoAsset, AudioAsset, TranscriptAsset, SubtitleAsset, ImageAsset
+class DataAsset(Asset):
+    pass
 
 T = TypeVar('T', bound=Asset)
 
@@ -42,6 +44,17 @@ class AssetManager:
 
     def create_subtitle_asset(self, owner_job: str, owner_step: str, creator_provider: str, extension: str) -> SubtitleAsset:
         asset = self.factory.create(SubtitleAsset, "subtitles", owner_job, owner_step, creator_provider, extension, "text/plain")
+        self.registry.register(asset)
+        return asset
+
+    def create_data_asset(self, owner_job: str, owner_step: str, creator_provider: str, extension: str) -> 'DataAsset':
+        asset = self.factory.create(DataAsset, "data", owner_job, owner_step, creator_provider, extension, "application/json")
+        self.registry.register(asset)
+        return asset
+
+    def create_image_asset(self, owner_job: str, owner_step: str, creator_provider: str, extension: str) -> ImageAsset:
+        mime = "image/png" if extension == "png" else "image/jpeg"
+        asset = self.factory.create(ImageAsset, "thumbnails", owner_job, owner_step, creator_provider, extension, mime)
         self.registry.register(asset)
         return asset
 

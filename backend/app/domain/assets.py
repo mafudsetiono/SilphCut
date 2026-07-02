@@ -61,6 +61,9 @@ class Asset(BaseModel):
 class VideoAsset(Asset):
     pass
 
+class ImageAsset(Asset):
+    pass
+
 class AudioAsset(Asset):
     pass
 

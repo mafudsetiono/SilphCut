@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional, List, Dict, Any
 from datetime import datetime
-from ...domain.models import Video, Audio, Transcript, Analysis, Clip, Subtitle
+from ...domain.models import Video, Audio, Analysis, Clip, Subtitle, TranscriptBundle
 from ...domain.assets import Asset, Statistics
 from ...domain.enums import PipelineStatus
 
@@ -22,7 +22,7 @@ class PipelineContext(BaseModel):
     current_asset: Optional[Asset] = None
     video: Optional[Video] = None
     audio: Optional[Audio] = None
-    transcript: Optional[Transcript] = None
+    transcript: Optional['TranscriptBundle'] = None
     analysis: Optional[Analysis] = None
     candidate_clips: List[Clip] = Field(default_factory=list)
     selected_clip: Optional[Clip] = None

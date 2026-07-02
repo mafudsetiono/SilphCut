@@ -51,3 +51,61 @@ node_modules/
 
 # Frontend build
 frontend/dist/
+
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+.pytest_cache/
+.mypy_cache/
+
+# ==========================
+# Virtual Environment
+# ==========================
+.venv/
+venv/
+
+# ==========================
+# Environment
+# ==========================
+.env
+.env.*
+
+# ==========================
+# IDE
+# ==========================
+.vscode/
+.idea/
+
+# ==========================
+# Logs
+# ==========================
+*.log
+
+# ==========================
+# Runtime Storage
+# ==========================
+
+backend/storage/**
+
+!backend/storage/**/
+!backend/storage/**/.gitkeep
+
+# ==========================
+# Node
+# ==========================
+
+node_modules/
+
+frontend/dist/
+
+# ==========================
+# OS
+# ==========================
+
+Thumbs.db
+.DS_Store

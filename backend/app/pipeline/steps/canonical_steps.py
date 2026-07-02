@@ -27,8 +27,7 @@ class DownloadVideoStep(PipelineStep):
             extension="mp4"
         )
         
-        out_path = asset.local_path()
-        context.video = self.provider.download_video(url, out_path, context)
+        context.video = self.provider.download_video(url, asset, context)
         
     async def after_execute(self, context: PipelineContext) -> None:
         pass
